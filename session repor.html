@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Session Report with Logo Text</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #000;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .logo {
+      font-size: 28px;         /* Size of the logo text */
+      font-weight: bold;        /* Make it bold */
+      color: #0073e6;           /* Optional: logo color */
+      font-family: 'Arial Black', sans-serif;  /* Optional font */
+    }
+    header h1 {
+      text-align: center;
+      flex-grow: 1;
+      margin: 0;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <!-- Logo as text -->
+  <div class="logo">Songea girl's Academy</div>
+  
+  <!-- Session Title in the center -->
+  <h1>Session Report</h1>
+</header>
+
+<p>Content of your session report goes here...</p>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Session Report Header</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    td {
+      padding: 8px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 8px 15px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2 contenteditable="true" id="sessionTitle">Enter Session Title Here</h2>
+
+<table>
+  <tr>
+    <td><strong>Date:</strong></td>
+    <td contenteditable="true" id="sessionDate">Enter date</td>
+  </tr>
+  <tr>
+    <td><strong>Time:</strong></td>
+    <td contenteditable="true" id="sessionTime">Enter time</td>
+  </tr>
+  <tr>
+    <td><strong>Venue:</strong></td>
+    <td contenteditable="true" id="sessionVenue">Enter venue</td>
+  </tr>
+  <tr>
+    <td><strong>Facilitator:</strong></td>
+    <td contenteditable="true" id="sessionFacilitator">Enter facilitator name</td>
+  </tr>
+  <tr>
+    <td><strong>Participants:</strong></td>
+    <td contenteditable="true" id="sessionParticipants">Enter participant names</td>
+  </tr>
+</table>
+
+<button onclick="saveHeader()">Save Header</button>
+<button onclick="clearHeader()">Clear Header</button>
+
+<script>
+function saveHeader() {
+  localStorage.setItem("sessionTitle", document.getElementById("sessionTitle").innerText);
+  localStorage.setItem("sessionDate", document.getElementById("sessionDate").innerText);
+  localStorage.setItem("sessionTime", document.getElementById("sessionTime").innerText);
+  localStorage.setItem("sessionVenue", document.getElementById("sessionVenue").innerText);
+  localStorage.setItem("sessionFacilitator", document.getElementById("sessionFacilitator").innerText);
+  localStorage.setItem("sessionParticipants", document.getElementById("sessionParticipants").innerText);
+  alert("Header saved successfully!");
+}
+
+window.onload = function() {
+  document.getElementById("sessionTitle").innerText = localStorage.getItem("sessionTitle") || "Enter Session Title Here";
+  document.getElementById("sessionDate").innerText = localStorage.getItem("sessionDate") || "Enter date";
+  document.getElementById("sessionParticipants");
+  location.reload();
+}
+</script>
+
+</body>
+</html>
+       
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #333;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+
+        .status-select {
+            width: 100%;
+            padding: 5px;
+        }
+
+        .form-container {
+            margin-top: 20px;
+        }
+
+        .result-container {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Attendance Registration</h1>
+
+    <!-- Form for entering new attendance -->
+    <div class="form-container">
+        <h2>Enter Attendance Information</h2>
+        <form id="attendanceForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required><br><br>
+
+            <label for="status">Status:</label>
+            <select id="status" name="status" required>
+                <option value="">Select Status</option>
+                <option value="Attendant">Attendant</option>
+                <option value="Absentee">Absentee</option>
+                <option value="Apology">Apology</option>
+            </select><br><br>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- Container to show the results -->
+    <div class="result-container" id="resultContainer">
+        <h2>Attendance Results</h2>
+        
+        <div class="section-title">Attendees</div>
+        <table id="attendeesTable">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Attendees data will be inserted here -->
+            </tbody>
+        </table>
+
+        <div class="section-title">Absentees</div>
+        <table id="absenteesTable">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Absentees data will be inserted here -->
+            </tbody>
+        </table>
+
+        <div class="section-title">Apologies</div>
+        <table id="apologiesTable">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Apologies data will be inserted here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Initialize variables for keeping track of table entries
+        let attendeesCounter = 1;
+        let absenteesCounter = 1;
+        let apologiesCounter = 1;
+
+        // Get references to the form and result containers
+        const form = document.getElementById('attendanceForm');
+        const nameInput = document.getElementById('name');
+        const statusSelect = document.getElementById('status');
+        const attendeesTable = document.getElementById('attendeesTable').getElementsByTagName('tbody')[0];
+        const absenteesTable = document.getElementById('absenteesTable').getElementsByTagName('tbody')[0];
+        const apologiesTable = document.getElementById('apologiesTable').getElementsByTagName('tbody')[0];
+
+        // Event listener for form submission
+        form.addEventListener('submit', function (e) {
+            e.preventDefault(); // Prevent form from refreshing page
+
+            // Get form values
+            const name = nameInput.value.trim();
+            const status = statusSelect.value;
+
+            // Validate input
+            if (name === '' || status === '') {
+                alert('Please enter both name and status!');
+                return;
+            }
+
+            // Create a new row for each section based on status
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${status === 'Attendant' ? attendeesCounter : status === 'Absentee' ? absenteesCounter : apologiesCounter}</td>
+                <td>${name}</td>
+                <td>${status}</td>
+            `;
+
+            // Append the row to the appropriate table based on status
+            if (status === 'Attendant') {
+                attendeesTable.appendChild(row);
+                attendeesCounter++;
+            } else if (status === 'Absentee') {
+                absenteesTable.appendChild(row);
+                absenteesCounter++;
+            } else if (status === 'Apology') {
+                apologiesTable.appendChild(row);
+                apologiesCounter++;
+            }
+
+            // Clear the form fields for next entry
+            nameInput.value = '';
+            statusSelect.value = '';
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Session Agenda</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    h2 {
+      margin-top: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    td {
+      min-height: 40px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px 15px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Session Agenda</h2>
+
+<table>
+  <tr>
+    <th>No.</th>
+    <th>Time</th>
+    <th>Agenda Item</th>
+    <th>Presenter / Responsible</th>
+    <th>Remarks</th>
+  </tr>
+
+  <tr>
+    <td>1</td>
+    <td contenteditable="true" id="time1"></td>
+    <td contenteditable="true" id="agenda1"></td>
+    <td contenteditable="true" id="presenter1"></td>
+    <td contenteditable="true" id="remarks1"></td>
+  </tr>
+
+  <tr>
+    <td>2</td>
+    <td contenteditable="true" id="time2"></td>
+    <td contenteditable="true" id="agenda2"></td>
+    <td contenteditable="true" id="presenter2"></td>
+    <td contenteditable="true" id="remarks2"></td>
+  </tr>
+
+  <tr>
+    <td>3</td>
+    <td contenteditable="true" id="time3"></td>
+    <td contenteditable="true" id="agenda3"></td>
+    <td contenteditable="true" id="presenter3"></td>
+    <td contenteditable="true" id="remarks3"></td>
+  </tr>
+
+  <tr>
+    <td>4</td>
+    <td contenteditable="true" id="time4"></td>
+    <td contenteditable="true" id="agenda4"></td>
+    <td contenteditable="true" id="presenter4"></td>
+    <td contenteditable="true" id="remarks4"></td>
+  </tr>
+</table>
+<body>
+
+<h2>Session Report - Challenges</h2>
+
+<table>
+  <tr>
+    <th>No.</th>
+    <th>Challenge</th>
+    <th>Assigned To</th>
+    <th>Position</th>
+  </tr>
+
+  <tr>
+    <td>1</td>
+    <td contenteditable="true" id="challenge1"></td>
+    <td contenteditable="true" id="assigned1"></td>
+    <td contenteditable="true" id="position1"></td>
+  </tr>
+
+  <tr>
+    <td>2</td>
+    <td contenteditable="true" id="challenge2"></td>
+    <td contenteditable="true" id="assigned2"></td>
+    <td contenteditable="true" id="position2"></td>
+  </tr>
+
+  <tr>
+    <td>3</td>
+    <td contenteditable="true" id="challenge3"></td>
+    <td contenteditable="true" id="assigned3"></td>
+    <td contenteditable="true" id="position3"></td>
+  </tr>
+
+  <tr>
+    <td>4</td>
+    <td contenteditable="true" id="challenge4"></td>
+    <td contenteditable="true" id="assigned4"></td>
+    <td contenteditable="true" id="position4"></td>
+  </tr>
+</table>
+
+<button onclick="saveData()">Save Report</button>
+<button onclick="clearData()">Clear Report</button>
+
+<script>
+function saveData() {
+  for (let i = 1; i <= 4; i++) {
+    localStorage.setItem("challenge" + i, document.getElementById("challenge" + i).innerText);
+    localStorage.setItem("assigned" + i, document.getElementById("assigned" + i).innerText);
+    localStorage.setItem("position" + i, document.getElementById("position" + i).innerText);
+  }
+  alert("Report saved successfully!");
+}
+
+window.onload = function() {
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById("challenge" + i).innerText = localStorage.getItem("challenge" + i) || "";
+    document.getElementById("assigned" + i).innerText = localStorage.getItem("assigned" + i) || "";
+    document.getElementById("position" + i).innerText = localStorage.getItem("position" + i) || "";
+  }
+}
+
+function clearData() {
+  localStorage.clear();
+  location.reload();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Session End Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 10px;
+      text-align: left;
+      min-height: 30px;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    td {
+      vertical-align: top;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px 15px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Session End Details</h2>
+
+<table>
+  <tr>
+    <th>No.</th>
+    <th>Ended By</th>
+    <th>Position / Role</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Remarks / Notes</th>
+  </tr>
+
+  <tr>
+    <td>1</td>
+    <td contenteditable="true" id="endedBy1"></td>
+    <td contenteditable="true" id="role1"></td>
+    <td contenteditable="true" id="date1"></td>
+    <td contenteditable="true" id="time1"></td>
+    <td contenteditable="true" id="remarks1"></td>
+  </tr>
+
+  <tr>
+    <td>2</td>
+    <td contenteditable="true" id="endedBy2"></td>
+    <td contenteditable="true" id="role2"></td>
+    <td contenteditable="true" id="date2"></td>
+    <td contenteditable="true" id="time2"></td>
+    <td contenteditable="true" id="remarks2"></td>
+  </tr>
+</table>
+
+<button onclick="saveEndDetails()">Save End Details</button>
+<button onclick="clearEndDetails()">Clear End Details</button>
+
+<script>
+function saveEndDetails() {
+  for (let i = 1; i <= 2; i++) {
+    localStorage.setItem("endedBy" + i, document.getElementById("endedBy" + i).innerText);
+    localStorage.setItem("role" + i, document.getElementById("role" + i).innerText);
+    localStorage.setItem("date" + i, document.getElementById("date" + i).innerText);
+    localStorage.setItem("time" + i, document.getElementById("time" + i).innerText);
+    localStorage.setItem("remarks" + i, document.getElementById("remarks" + i).innerText);
+  }
+  alert("Session end details saved successfully!");
+}
+
+window.onload = function() {
+  for (let i = 1; i <= 2; i++) {
+    document.getElementById("endedBy" + i).innerText = localStorage.getItem("endedBy" + i) || "";
+    document.getElementById("role" + i).innerText = localStorage.getItem("role" + i) || "";
+    document.getElementById("date" + i).innerText = localStorage.getItem("date" + i) || "";
+    document.getElementById("time" + i).innerText = localStorage.getItem("time" + i) || "";
+    document.getElementById("remarks" + i).innerText = localStorage.getItem("remarks" + i) || "";
+  }
+}
+
+function clearEndDetails() {
+  for (let i = 1; i <= 2; i++) {
+    localStorage.removeItem("endedBy" + i);
+    localStorage.removeItem("role" + i);
+    localStorage.removeItem("date" + i);
+    localStorage.removeItem("time" + i);
+    localStorage.removeItem("remarks" + i);
+  }
+  location.reload();
+}
+</script>
+</body>
+</html>
